@@ -21,11 +21,9 @@ workflows:
     scripts:
       - name: Set Gradle wrapper executable
         script: |
-          cd android-app
           chmod +x gradlew || true
       - name: Build release APK + AAB
         script: |
-          cd android-app
           ./gradlew assembleRelease bundleRelease
     artifacts:
       - android-app/app/build/outputs/apk/release/*.apk
