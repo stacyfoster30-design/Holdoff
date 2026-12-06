@@ -9,3 +9,6 @@
 -dontwarn retrofit2.**
 -keepattributes Signature
 -keepattributes *Annotation*
+# Desktop-only APIs referenced by build-time libraries (not present on Android)
+-dontwarn java.sql.JDBCType
+-dontwarn javax.lang.model.**
