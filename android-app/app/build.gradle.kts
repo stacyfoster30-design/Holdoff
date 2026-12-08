@@ -30,11 +30,11 @@ android {
 
     signingConfigs {
         create("release") {
-            val keystorePath = System.getenv("HOLDOFF_KEYSTORE_PATH")
+            val keystorePath = System.getenv("CM_KEYSTORE_PATH") ?: System.getenv("HOLDOFF_KEYSTORE_PATH")
             storeFile = if (keystorePath != null) file(keystorePath) else null
-            storePassword = System.getenv("HOLDOFF_KEYSTORE_PASSWORD") ?: ""
-            keyAlias = System.getenv("HOLDOFF_KEY_ALIAS") ?: ""
-            keyPassword = System.getenv("HOLDOFF_KEY_PASSWORD") ?: ""
+            storePassword = System.getenv("CM_KEYSTORE_PASSWORD") ?: System.getenv("HOLDOFF_KEYSTORE_PASSWORD") ?: ""
+            keyAlias = System.getenv("CM_KEY_ALIAS") ?: System.getenv("HOLDOFF_KEY_ALIAS") ?: ""
+            keyPassword = System.getenv("CM_KEY_PASSWORD") ?: System.getenv("HOLDOFF_KEY_PASSWORD") ?: ""
         }
     }
 
